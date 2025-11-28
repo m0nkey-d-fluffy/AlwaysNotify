@@ -2,7 +2,7 @@
  * @name AlwaysNotify
  * @author m0nkey-d-fluffy
  * @description BetterDiscord Plugin to Enable Push Notification Inactive Timeout to be set to "Immediate" (0s), forcing mobile notifications even when the Desktop client is active.
- * @version 1.0.1
+ * @version 1.0.2
  * @website https://github.com/m0nkey-d-fluffy
  * @source https://github.com/m0nkey-d-fluffy/AlwaysNotify/blob/main/AlwaysNotify.plugin.js
  * @updateUrl https://raw.githubusercontent.com/m0nkey-d-fluffy/AlwaysNotify/main/AlwaysNotify.plugin.js
@@ -19,8 +19,8 @@ module.exports = class AlwaysNotify {
 
         // --- Module Definitions ---
         // Get Discord's internal modules for communication and authentication
-        this.Dispatcher = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byProps("dispatch", "subscribe"));
-        this.TokenModule = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byProps('token'), { searchExports: true });
+        this.Dispatcher = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byKeys("dispatch", "subscribe"));
+        this.TokenModule = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byKeys('token'), { searchExports: true });
 
         // --- State Management ---
         this.patchCancel = null;       // Holds the dispatcher patch cancellation function
