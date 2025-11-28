@@ -2,7 +2,7 @@
  * @name AlwaysNotify
  * @author m0nkey-d-fluffy
  * @description BetterDiscord Plugin to Enable Push Notification Inactive Timeout to be set to "Immediate" (0s), forcing mobile notifications even when the Desktop client is active.
- * @version 1.0.1
+ * @version 1.0.2
  * @website https://github.com/m0nkey-d-fluffy
  * @source https://github.com/m0nkey-d-fluffy/AlwaysNotify/blob/main/AlwaysNotify.plugin.js
  * @updateUrl https://raw.githubusercontent.com/m0nkey-d-fluffy/AlwaysNotify/main/AlwaysNotify.plugin.js
