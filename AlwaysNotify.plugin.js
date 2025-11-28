@@ -19,8 +19,8 @@ module.exports = class AlwaysNotify {
 
         // --- Module Definitions ---
         // Get Discord's internal modules for communication and authentication
-        this.Dispatcher = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byProps("dispatch", "subscribe"));
-        this.TokenModule = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byProps('token'), { searchExports: true });
+        this.Dispatcher = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byKeys("dispatch", "subscribe"));
+        this.TokenModule = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byKeys('token'), { searchExports: true });
 
         // --- State Management ---
         this.patchCancel = null;       // Holds the dispatcher patch cancellation function
