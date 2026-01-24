@@ -2,7 +2,7 @@
  * @name AlwaysNotify
  * @author m0nkey-d-fluffy
  * @description BetterDiscord Plugin to Enable Push Notification Inactive Timeout to be set to "Immediate" (0s), forcing mobile notifications even when the Desktop client is active.
- * @version 1.0.2
+ * @version 1.0.3
  * @website https://github.com/m0nkey-d-fluffy
  * @source https://github.com/m0nkey-d-fluffy/AlwaysNotify/blob/main/AlwaysNotify.plugin.js
  * @updateUrl https://raw.githubusercontent.com/m0nkey-d-fluffy/AlwaysNotify/main/AlwaysNotify.plugin.js
@@ -19,8 +19,11 @@ module.exports = class AlwaysNotify {
 
         // --- Module Definitions ---
         // Get Discord's internal modules for communication and authentication
-        this.Dispatcher = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byKeys("dispatch", "subscribe"));
-        this.TokenModule = BdApi.Webpack.getModule(BdApi.Webpack.Filters.byKeys('token'), { searchExports: true });
+        this.Dispatcher = BdApi.Webpack.Stores?.FluxDispatcher
+            || BdApi.Webpack.getModule(m => m?._actionHandlers && m?.dispatch && m?.subscribe, { searchExports: true })
+            || BdApi.Webpack.getByKeys("dispatch", "subscribe", "register");
+        this.TokenModule = BdApi.Webpack.getModule(m => m?.getToken, { searchExports: true })
+            || BdApi.Webpack.getByKeys("getToken");
 
         // --- State Management ---
         this.patchCancel = null;       // Holds the dispatcher patch cancellation function
@@ -41,12 +44,14 @@ module.exports = class AlwaysNotify {
     async setAfkTimeout(value, protoString, toastMessage, toastType) {
         if (!this.TokenModule) {
              console.error("[AlwaysNotify] CRITICAL: Could not find TokenModule.");
-             BdApi.showToast("AlwaysNotify Error: Plugin is out of date.", { type: "error" });
+             BdApi.UI.showToast("AlwaysNotify Error: Plugin is out of date.", { type: "error" });
             return;
         }
 
         try {
-            const token = this.TokenModule.token;
+            const token = typeof this.TokenModule.getToken === 'function'
+                ? this.TokenModule.getToken()
+                : this.TokenModule.token;
             if (!token) {
                 console.error("[AlwaysNotify] CRITICAL: Token was null.");
                 throw new Error("Token was null");
@@ -68,13 +73,13 @@ module.exports = class AlwaysNotify {
 
         } catch (e) {
             console.error("[AlwaysNotify] Failed to send fetch request:", e);
-            if (toastMessage) BdApi.showToast("AlwaysNotify Error: Could not set setting globally.", { type: "error" });
+            if (toastMessage) BdApi.UI.showToast("AlwaysNotify Error: Could not set setting globally.", { type: "error" });
             return;
         }
 
         // Show success message to user if provided
         if (toastMessage) {
-            BdApi.showToast(toastMessage, { type: toastType });
+            BdApi.UI.showToast(toastMessage, { type: toastType });
         }
     }
 
@@ -299,7 +304,7 @@ module.exports = class AlwaysNotify {
         // Verify we have the required Discord modules
         if (!this.Dispatcher || !this.TokenModule) {
             console.error("[AlwaysNotify] CRITICAL: Could not find required modules.");
-            BdApi.showToast("AlwaysNotify Error: Plugin is out of date.", { type: "error" });
+            BdApi.UI.showToast("AlwaysNotify Error: Plugin is out of date.", { type: "error" });
             return;
         }
 
@@ -362,6 +367,6 @@ module.exports = class AlwaysNotify {
         BdApi.Patcher.unpatchAll("AlwaysNotify");
 
         console.log("[AlwaysNotify] Plugin stopped");
-        BdApi.showToast("AlwaysNotify: Plugin disabled.", { type: "info" });
+        BdApi.UI.showToast("AlwaysNotify: Plugin disabled.", { type: "info" });
     }
 };
