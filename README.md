@@ -39,5 +39,5 @@ This plugin utilises internal Discord APIs and Protobuf definitions. While safe 
 ---
 
 **Author:** m0nkey-d-fluffy
-**Version:** 1.0.1
+**Version:** 1.0.3
 **Source:** [GitHub](https://github.com/m0nkey-d-fluffy/AlwaysNotify)
